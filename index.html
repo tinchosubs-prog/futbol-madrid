@@ -62,6 +62,7 @@ h2{font-size:27px;padding-bottom:7px;border-bottom:3px solid var(--field)}
 .k{font-size:14px;font-weight:600;color:#10241a;border:1.5px solid #10241a;border-radius:4px;padding:2px 8px}.k.dc{color:#fff;border-color:#8fae9c}
 .x{display:flex;flex-wrap:wrap;column-gap:18px}.x a,.x button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:light-dark(#0f6a37,#7fdca3);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .m{align-items:start}.m>.n{padding-top:0}.f{margin:4px 0 0;font-size:15px}.f b{display:inline;font-size:15px}.or{color:var(--soft)}
+.wx{width:28px;height:28px;vertical-align:-8px;margin-right:6px;stroke-linecap:round;stroke-linejoin:round}.wn{fill:light-dark(#8b9ea9,#c5d2d9);stroke:var(--bg);stroke-width:1}.ws{fill:#f0a500;stroke:#f0a500;stroke-width:2}.wl{fill:light-dark(#5b6bb0,#f3dc8a)}.wg,.wf{fill:none;stroke:light-dark(#1874c4,#74c0ff);stroke-width:2}.wf{stroke:light-dark(#8b9ea9,#c5d2d9)}.wp{fill:light-dark(#3d9be0,#dff1ff)}.wr{fill:#f0a500;stroke:var(--bg);stroke-width:.8}
 details{margin-top:4px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:light-dark(#0f6a37,#7fdca3)}summary::before{content:"+";font-size:20px;width:20px}details[open] summary::before{content:"−"}details p{margin:0 0 8px;font-size:15px}details p b{display:block;font-size:14px}
 .z{list-style:none;margin:0 0 8px;padding:0;font-size:15px;max-width:340px}.z li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:3px 0}
 .m{scroll-margin-top:70px;padding-bottom:4px}.m:target,.m.on{background:light-dark(#fff3b0,#3b3a12);box-shadow:0 0 0 8px light-dark(#fff3b0,#3b3a12)}
@@ -141,17 +142,28 @@ const lk=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${t}<
 const info=m=>{const e=est(m),q=m.estadio||e.mapa,p=m.precios,z=[...(p?.zonas||[])].sort((a,b)=>a[1]-b[1]);
  return `<p class="f">${precio(p)}</p><p class="f" data-w="${id(m)}"><b>Tiempo:</b> ${clima(m)}</p><details><summary>Cómo llegar y precios</summary>${m.estadio||!e.ruta?'<p>El partido se juega en otro campo: consulta la ruta en Google Maps.</p>':`<p><b>Desde la Puerta del Sol</b>${esc(e.ruta)}</p><p><b>Metro y Cercanías</b>${esc(e.parada)}</p>${e.aviso&&(!e.avisoHasta||m.fecha<=e.avisoHasta)?`<p><b>Aviso</b>${esc(e.aviso)}</p>`:''}`}${z.length?`<p><b>Precios, de menor a mayor</b></p><ul class="z">${z.map(([a,n])=>`<li><span>${esc(a)}</span><span>${eur(+n)}</span></li>`).join('')}</ul>`:''}${p?.nota?`<p class="or">${esc(p.nota)}</p>`:''}</details><div class="x">${lk(m.entradas||e.entradas,'Comprar entradas')||'<span class="q" style="align-self:center">Entradas en taquilla</span>'}${q?lk(maps(q),'Ver en Google Maps')+lk(maps(q,1),'Ruta desde Sol'):''}`};
 // Previsión en directo de Open-Meteo, para los próximos 15 días
-const cielo=c=>c<1?'despejado':c<3?'poco nuboso':c<4?'nublado':c<50?'niebla':c<60?'llovizna':c<68||(c>79&&c<83)?'lluvia':c<80||c<87?'nieve':'tormenta';
+// Íconos propios del tiempo: s = sol, l = luna, n = nube, g = gotas
+const nub=(y,x='')=>`<path class="wn" transform="translate(${x||0} ${y})" d="M7 18h10.200a4.200 4.200 0 0 0 .5-8.370A6.200 6.200 0 0 0 5.900 10.600 3.750 3.750 0 0 0 7 18Z"/>`;
+const sol=(x,y,q)=>`<g class="ws" transform="translate(${x} ${y}) scale(${q})"><circle r="4.700" stroke="none"/><path fill="none" d="${[0,45,90,135,180,225,270,315].map(a=>{const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180);return `M${(7.4*s).toFixed(1)} ${(7.4*c).toFixed(1)}L${(10*s).toFixed(1)} ${(10*c).toFixed(1)}`}).join('')}"/></g>`;
+const luna=(x,y,q)=>`<path class="wl" transform="translate(${x} ${y}) scale(${q})" d="M2.500-8.500A8.700 8.700 0 1 0 8.500 3 7.300 7.300 0 0 1 2.500-8.500Z"/>`;
+const gotas=a=>`<path class="wg" d="${a.map(([x,y])=>`M${x} ${y}l-1 2.600`).join('')}"/>`;
+const WX={sol:sol(12,12,1),luna:luna(12,12,1),solnube:sol(8.5,8.5,.72)+nub(3,2),lunanube:luna(8.5,8,.72)+nub(3,2),nube:nub(-.5),
+ niebla:nub(-4.5)+'<path class="wf" d="M5 17.500h14M7.500 21.500h9"/>',poca:nub(-3.5)+gotas([[9.5,17.5],[15.5,17.5]]),
+ lluvia:nub(-4)+gotas([[7.5,16.8],[12.5,16.8],[17.5,16.8],[10,20.8],[15,20.8]]),
+ nieve:nub(-4)+'<g class="wp"><circle cx="8" cy="17.500" r="1.300"/><circle cx="16" cy="17.500" r="1.300"/><circle cx="12" cy="20.800" r="1.300"/></g>',
+ tormenta:nub(-4)+'<path class="wr" d="M13.500 12.500 8.800 18.300h3L10.500 23l5-6.300h-3.200Z"/>'};
+const cielo=(c,noche)=>{const [i,x]=c<1?[noche?'luna':'sol','despejado']:c<3?[noche?'lunanube':'solnube','poco nuboso']:c<4?['nube','nublado']:c<50?['niebla','niebla']:c<60?['poca','llovizna']:[61,66,80].includes(c)?['poca','lluvia suave']:[65,67,82].includes(c)?['lluvia','lluvia fuerte']:c<68||(c>79&&c<83)?['lluvia','lluvia']:c<87?['nieve','nieve']:['tormenta','tormenta'];
+ return `<svg class="wx" viewBox="0 0 24 24" aria-hidden="true">${WX[i]}</svg>${x}`};
 let H={},wx='carga';
 const clima=m=>{const t=new Date(),d=Math.round((new Date(m.fecha+'T12:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate(),12))/864e5);
  if(d<0)return 'partido ya jugado';if(d>14)return 'previsión disponible unos 14 días antes';
  if(wx==='carga')return 'cargando previsión…';const h=H[m.equipo];
  if(m.estadio)return 'consulta la previsión de la zona';
  if(!h)return D.web&&url(D.web)?`<a href="${url(D.web)}#${id(m)}" target="_blank" rel="noopener">ver previsión en la web</a>`:'previsión no disponible ahora';
- if(m.hora){const i=h.hourly.time.indexOf(m.fecha+'T'+m.hora.slice(0,2)+':00');if(i>=0&&h.hourly.temperature_2m[i]!=null)return `${cielo(h.hourly.weather_code[i])}, ${Math.round(h.hourly.temperature_2m[i])} °C a la hora del partido, ${h.hourly.precipitation_probability[i]??0} % de lluvia`}
+ if(m.hora){const i=h.hourly.time.indexOf(m.fecha+'T'+m.hora.slice(0,2)+':00');if(i>=0&&h.hourly.temperature_2m[i]!=null)return `${cielo(h.hourly.weather_code[i],h.hourly.is_day?.[i]===0)}, ${Math.round(h.hourly.temperature_2m[i])} °C a la hora del partido, ${h.hourly.precipitation_probability[i]??0} % de lluvia`}
  const i=h.daily.time.indexOf(m.fecha);return i<0||h.daily.temperature_2m_max[i]==null?'previsión no disponible ahora':`${cielo(h.daily.weather_code[i])}, de ${Math.round(h.daily.temperature_2m_min[i])} a ${Math.round(h.daily.temperature_2m_max[i])} °C, ${h.daily.precipitation_probability_max[i]??0} % de lluvia`};
 const tiempo=()=>{const k=Object.keys(D.estadios||{});if(!k.length)return;
- fetch('https://api.open-meteo.com/v1/forecast?latitude='+k.map(x=>+D.estadios[x].lat)+'&longitude='+k.map(x=>+D.estadios[x].lon)+'&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=16&timezone=Europe%2FMadrid').then(r=>r.ok?r.json():Promise.reject()).then(r=>{[].concat(r).forEach((x,i)=>H[k[i]]=x)}).catch(()=>{}).finally(()=>{wx='ok';for(const m of D.partidos){const e=document.querySelector(`[data-w="${id(m)}"]`);if(e)e.innerHTML='<b>Tiempo:</b> '+clima(m)}})};
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+k.map(x=>+D.estadios[x].lat)+'&longitude='+k.map(x=>+D.estadios[x].lon)+'&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=16&timezone=Europe%2FMadrid').then(r=>r.ok?r.json():Promise.reject()).then(r=>{[].concat(r).forEach((x,i)=>H[k[i]]=x)}).catch(()=>{}).finally(()=>{wx='ok';for(const m of D.partidos){const e=document.querySelector(`[data-w="${id(m)}"]`);if(e)e.innerHTML='<b>Tiempo:</b> '+clima(m)}})};
 const url=u=>/^https:\/\//.test(u||'')?esc(u):'',base=()=>D.web||location.href.split('#')[0];
 let D,ms,mi,s='',eq='';
 // Filtro por equipo: cuenta tanto si juega en casa como de visitante
