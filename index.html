@@ -5,10 +5,10 @@
 <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Calendario mensual de partidos de fútbol en la Comunidad de Madrid, temporada 2026-27, de Primera a Segunda Federación, más Copa y Champions. Muestra el mes sobre un campo verde y la agenda por días. Cada partido trae estadio, cómo llegar desde la Puerta del Sol, mapa, precios, venta de entradas y previsión del tiempo. Se filtra por categoría y por equipo, y cada partido tiene enlace propio.">
+<meta name="claude:search" content="Calendario mensual de partidos de fútbol en la Comunidad de Madrid, temporada 2026-27, de Primera a Segunda Federación, más Copa y Champions y el Club Argentino de Madrid (Primera de Aficionados). Muestra el mes sobre un campo verde y la agenda por días. Cada partido trae estadio, cómo llegar desde la Puerta del Sol, mapa, precios, venta de entradas y previsión del tiempo. Se filtra por categoría y por equipo, y cada partido tiene enlace propio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f15);--ink:light-dark(#10241a,#eef6f0);--soft:light-dark(#4d6357,#a9c2b3);--rule:light-dark(#cfdcd4,#2a4636);--field:light-dark(#157a41,#0f5a30);--d1:#fff;--d2:#ffd83d;--d3:#8fd3ff;--d4:#ff9d7e;--dc:#10241a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f15);--ink:light-dark(#10241a,#eef6f0);--soft:light-dark(#4d6357,#a9c2b3);--rule:light-dark(#cfdcd4,#2a4636);--field:light-dark(#157a41,#0f5a30);--d1:#fff;--d2:#ffd83d;--d3:#8fd3ff;--d4:#ff9d7e;--d5:#d6b8ff;--dc:#10241a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -28,7 +28,7 @@ header p{margin:6px 0 16px}
 #f button{min-height:44px;padding:0 13px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-weight:600;display:flex;align-items:center;gap:7px}
 #f button[aria-pressed=true]{background:#fff;color:#10241a}
 i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #10241a;flex:none}
-.d1{background:var(--d1)}.d2{background:var(--d2)}.d3{background:var(--d3)}.d4{background:var(--d4)}.dc{background:var(--dc)}.dcopa{background:#ff7a00;color:#10241a}.dchampions{background:#0a1f5c;color:#fff}
+.d1{background:var(--d1)}.d2{background:var(--d2)}.d3{background:var(--d3)}.d4{background:var(--d4)}.d5{background:var(--d5)}.dc{background:var(--dc)}.dcopa{background:#ff7a00;color:#10241a}.dchampions{background:#0a1f5c;color:#fff}
 i.dc{border-color:#fff}#f [aria-pressed=true] .bd{border-color:#10241a}
 #mm{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#mt{font-size:28px}
 #mm button{width:48px;height:44px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-size:26px;line-height:1}#mm button:disabled{opacity:.35;cursor:default}
@@ -122,27 +122,28 @@ footer{color:var(--soft);font-size:14px;padding-top:26px}
 }
 </script>
 <script>{
-const V={ray:['Rayo Vallecano','Estadio de Vallecas, Madrid'],rma:['Real Madrid','Santiago Bernabéu, Madrid'],atm:['Atlético de Madrid','Metropolitano, Madrid'],get:['Getafe','Coliseum, Getafe'],leg:['Leganés','Butarque, Leganés'],alc:['Alcorcón','Santo Domingo, Alcorcón'],maj:['Rayo Majadahonda','Cerro del Espino, Majadahonda'],nav:['Navalcarnero','Mariano González, Navalcarnero'],ald:['Alcalá','El Val, Alcalá de Henares'],san:['Sanse','Matapiñonera, San Sebastián de los Reyes']};
-const F=[['','Todos'],['1','1ª División'],['2','2ª División'],['3','1ª Federación'],['4','2ª Federación'],['c','Copa y Champions']];
+const V={ray:['Rayo Vallecano','Estadio de Vallecas, Madrid'],rma:['Real Madrid','Santiago Bernabéu, Madrid'],atm:['Atlético de Madrid','Metropolitano, Madrid'],get:['Getafe','Coliseum, Getafe'],leg:['Leganés','Butarque, Leganés'],alc:['Alcorcón','Santo Domingo, Alcorcón'],maj:['Rayo Majadahonda','Cerro del Espino, Majadahonda'],nav:['Navalcarnero','Mariano González, Navalcarnero'],ald:['Alcalá','El Val, Alcalá de Henares'],san:['Sanse','Matapiñonera, San Sebastián de los Reyes'],arg:['Club Argentino de Madrid','Ciudad Deportiva RFFM, Torrejón de Ardoz']};
+const F=[['','Todos'],['1','1ª División'],['2','2ª División'],['3','1ª Federación'],['4','2ª Federación'],['5','1ª Aficionado'],['c','Copa y Champions']];
 // Dibujos propios: trofeo con corona para la Copa y pelota de estrellas para la Champions
 const I={copa:'M8 5.2 7.2.8 9.9 2.6 12 .3l2.1 2.3L16.8.8 16 5.2ZM6 6.5h12v1.3h4c0 4.300-1.800 6.700-5.200 7-.9 1.300-2 2.100-3.300 2.500v2.200h3v1.800H18v2.200H6v-2.200h1.500v-1.800h3v-2.200c-1.300-.4-2.400-1.200-3.300-2.500C3.800 14.500 2 12.100 2 7.800h4ZM4 9.600c.2 1.700.9 2.800 2.300 3.200C6.100 11.800 6 10.700 6 9.600ZM18 9.600c0 1.100-.1 2.200-.3 3.200 1.400-.4 2.100-1.500 2.300-3.200Z',champions:'M12 .5a11.5 11.5 0 1 0 0 23a11.5 11.5 0 1 0 0-23ZM12.0 7.0L13.2 10.3L16.8 10.5L14.0 12.6L14.9 16.0L12.0 14.1L9.1 16.0L10.0 12.6L7.2 10.5L10.8 10.3ZM18.6 2.9L17.9 5.3L19.9 6.9L17.4 7.0L16.5 9.3L15.7 7.0L13.2 6.9L15.1 5.3L14.5 2.9L16.5 4.3ZM22.7 15.5L20.2 15.6L19.3 17.9L18.5 15.6L16.0 15.5L17.9 13.9L17.3 11.5L19.3 12.9L21.4 11.5L20.7 13.9ZM12.0 23.2L11.1 20.9L8.7 20.8L10.6 19.2L9.9 16.9L12.0 18.2L14.1 16.9L13.4 19.2L15.3 20.8L12.9 20.9ZM1.3 15.5L3.3 13.9L2.6 11.5L4.7 12.9L6.7 11.5L6.1 13.9L8.0 15.5L5.5 15.6L4.7 17.9L3.8 15.6ZM5.4 2.9L7.5 4.3L9.5 2.9L8.9 5.3L10.8 6.9L8.3 7.0L7.5 9.3L6.6 7.0L4.1 6.9L6.1 5.3Z'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${I[n]}"/></svg>`;
 const cual=m=>k(m.cat)==='c'&&Object.keys(I).find(n=>String(m.torneo||'').toLowerCase().includes(n))||'',tor=m=>cual(m)&&ico(cual(m)),col=m=>'d'+(cual(m)||k(m.cat));
 const chapa=n=>`<span class="bd d${n}">${ico(n)}</span>`;
-const L={1:'1ª Div.',2:'2ª Div.',3:'1ª Fed.',4:'2ª Fed.'};
+const L={1:'1ª Div.',2:'2ª Div.',3:'1ª Fed.',4:'2ª Fed.',5:'1ª Afic.'};
 const W=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const N=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const $=i=>document.getElementById(i),z=n=>String(n).padStart(2,'0');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const k=c=>'1234c'.includes(c)&&c?c:'c',team=m=>V[m.equipo]||[m.equipo,''];
+const k=c=>'12345c'.includes(c)&&c?c:'c',team=m=>V[m.equipo]||[m.equipo,''];
 // Nombre fijo de cada partido: no cambia aunque se mueva la fecha
 const id=m=>[team(m)[0],m.rival,m.torneo||''].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const est=m=>(D.estadios||{})[m.equipo]||{},eur=n=>n+' €';
-const precio=p=>!p?'<b>Entradas:</b> precio sin publicar':`<b>Entradas:</b> ${p.max?`de ${eur(+p.min)} a ${eur(+p.max)}`:`desde ${eur(+p.min)}`}${p.tipo==='oficial'?'':' <span class="or">(orientativo)</span>'}`;
+const libre=p=>p&&+p.min===0&&!p.max;
+const precio=p=>!p?'<b>Entradas:</b> precio sin publicar':libre(p)?'<b>Entradas:</b> entrada libre y gratuita':`<b>Entradas:</b> ${p.max?`de ${eur(+p.min)} a ${eur(+p.max)}`:`desde ${eur(+p.min)}`}${p.tipo==='oficial'?'':' <span class="or">(orientativo)</span>'}`;
 const maps=(q,dir)=>'https://www.google.com/maps/'+(dir?'dir/?api=1&origin='+encodeURIComponent('Puerta del Sol, Madrid')+'&travelmode=transit&destination=':'search/?api=1&query=')+encodeURIComponent(q);
 const lk=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`:'';
 const info=m=>{const e=est(m),q=m.estadio||e.mapa,p=m.precios,z=[...(p?.zonas||[])].sort((a,b)=>a[1]-b[1]);
- return `<p class="f">${precio(p)}</p><p class="f" data-w="${id(m)}"><b>Tiempo:</b> ${clima(m)}</p><details><summary>Cómo llegar y precios</summary>${m.estadio||!e.ruta?'<p>El partido se juega en otro campo: consulta la ruta en Google Maps.</p>':`<p><b>Desde la Puerta del Sol</b>${esc(e.ruta)}</p><p><b>Metro y Cercanías</b>${esc(e.parada)}</p>${e.aviso&&(!e.avisoHasta||m.fecha<=e.avisoHasta)?`<p><b>Aviso</b>${esc(e.aviso)}</p>`:''}`}${z.length?`<p><b>Precios, de menor a mayor</b></p><ul class="z">${z.map(([a,n])=>`<li><span>${esc(a)}</span><span>${eur(+n)}</span></li>`).join('')}</ul>`:''}${p?.nota?`<p class="or">${esc(p.nota)}</p>`:''}</details><div class="x">${lk(m.entradas||e.entradas,'Comprar entradas')||'<span class="q" style="align-self:center">Entradas en taquilla</span>'}${q?lk(maps(q),'Ver en Google Maps')+lk(maps(q,1),'Ruta desde Sol'):''}`};
+ return `<p class="f">${precio(p)}</p><p class="f" data-w="${id(m)}"><b>Tiempo:</b> ${clima(m)}</p><details><summary>Cómo llegar y precios</summary>${m.estadio||!e.ruta?'<p>El partido se juega en otro campo: consulta la ruta en Google Maps.</p>':`<p><b>Desde la Puerta del Sol</b>${esc(e.ruta)}</p><p><b>Metro y Cercanías</b>${esc(e.parada)}</p>${e.aviso&&(!e.avisoHasta||m.fecha<=e.avisoHasta)?`<p><b>Aviso</b>${esc(e.aviso)}</p>`:''}`}${z.length?`<p><b>Precios, de menor a mayor</b></p><ul class="z">${z.map(([a,n])=>`<li><span>${esc(a)}</span><span>${eur(+n)}</span></li>`).join('')}</ul>`:''}${p?.nota?`<p class="or">${esc(p.nota)}</p>`:''}</details><div class="x">${libre(p)?'':lk(m.entradas||e.entradas,'Comprar entradas')||'<span class="q" style="align-self:center">Entradas en taquilla</span>'}${q?lk(maps(q),'Ver en Google Maps')+lk(maps(q,1),'Ruta desde Sol'):''}`};
 // Previsión en directo de Open-Meteo, para los próximos 15 días
 // Íconos propios del tiempo: s = sol, l = luna, n = nube, g = gotas
 const nub=(y,x='')=>`<path class="wn" transform="translate(${x||0} ${y})" d="M7 18h10.200a4.200 4.200 0 0 0 .5-8.370A6.200 6.200 0 0 0 5.900 10.600 3.750 3.750 0 0 0 7 18Z"/>`;
@@ -186,7 +187,7 @@ const draw=()=>{
  for(let d=1;d<=last;d++){const x=on(d),n=`<span class="n">${d}</span>`;
   if(!x.length){h+=`<div class="c">${n}</div>`;continue}
   h+=`<button class="c" data-d="${d}" aria-label="${d} de ${N[mo-1]}, ${x.length} ${x.length>1?'partidos':'partido'}${[...new Set(x.map(m=>m.torneo).filter(Boolean))].map(n=>', '+esc(n)).join('')}">${n}<span class="p">${x.map(m=>cual(m)?chapa(cual(m)):`<i class="d${k(m.cat)}"></i>`).join('')}</span>${x.map(m=>`<span class="t ${col(m)}">${tor(m)}${esc(team(m)[0])}</span>`).join('')}</button>`;
-  a+=`<section id="d${d}"><h2>${W[new Date(y,mo-1,d).getDay()]} ${d}</h2>${x.map(m=>`<div class="m" id="${id(m)}">${m.hora?`<span class="n">${esc(m.hora)}</span>`:'<span class="q">Hora por confirmar</span>'}<div><b>${esc(team(m)[0])} - ${esc(m.rival)}</b><small>${esc(m.estadio||(est(m).nombre?est(m).nombre+', '+est(m).zona:team(m)[1]))}</small>${info(m)}${url(m.enlace)?`<a href="${url(m.enlace)}" target="_blank" rel="noopener">${/\.pdf$|\/temporada$/.test(m.enlace)?'Calendario oficial':'Ficha oficial'}</a>`:''}<button data-id="${id(m)}">Copiar enlace</button></div></div><span class="k ${col(m)}">${tor(m)}${esc(m.torneo||L[m.cat])}</span></div>`).join('')}</section>`}
+  a+=`<section id="d${d}"><h2>${W[new Date(y,mo-1,d).getDay()]} ${d}</h2>${x.map(m=>`<div class="m" id="${id(m)}">${m.hora?`<span class="n">${esc(m.hora)}</span>`:'<span class="q">Hora por confirmar</span>'}<div><b>${esc(team(m)[0])} - ${esc(m.rival)}</b><small>${esc(m.estadio||(est(m).nombre?est(m).nombre+', '+est(m).zona:team(m)[1]))}</small>${info(m)}${url(m.enlace)?`<a href="${url(m.enlace)}" target="_blank" rel="noopener">${/\.pdf$|\/temporada$|\/calendario\?/.test(m.enlace)?'Calendario oficial':'Ficha oficial'}</a>`:''}<button data-id="${id(m)}">Copiar enlace</button></div></div><span class="k ${col(m)}">${tor(m)}${esc(m.torneo||L[m.cat])}</span></div>`).join('')}</section>`}
  $('g').innerHTML=h;$('a').innerHTML=a||'<p class="note">No hay partidos con estos filtros en este mes.</p>'};
 const start=d=>{D=d;ms=[...new Set(d.partidos.map(m=>m.fecha.slice(0,7)))].sort();
  const t=new Date(),now=t.getFullYear()+'-'+z(t.getMonth()+1);mi=ms.findIndex(m=>m>=now);if(mi<0)mi=ms.length-1;
