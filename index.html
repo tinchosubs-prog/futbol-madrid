@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fútbol en Madrid 2026-27</title>
-<meta name="claude:search" content="Calendario mensual de partidos de fútbol en la Comunidad de Madrid, temporada 2026-27, de Primera División a Segunda Federación, más Copa y Champions. Muestra el mes sobre un campo verde y debajo la agenda por días con hora y estadio. Se cambia de mes con flechas, se filtra por categoría y al tocar un día se salta a sus partidos.">
+<meta name="claude:search" content="Calendario mensual de partidos de fútbol en la Comunidad de Madrid, temporada 2026-27, de Primera a Segunda Federación, más Copa y Champions. Muestra el mes sobre un campo verde y la agenda por días. Cada partido trae estadio, cómo llegar desde la Puerta del Sol, mapa, precios, venta de entradas y previsión del tiempo. Se filtra por categoría y cada partido tiene enlace propio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f15);--ink:light-dark(#10241a,#eef6f0);--soft:light-dark(#4d6357,#a9c2b3);--rule:light-dark(#cfdcd4,#2a4636);--field:light-dark(#157a41,#0f5a30);--d1:#fff;--d2:#ffd83d;--d3:#8fd3ff;--d4:#ff9d7e;--dc:#10241a}
@@ -39,7 +39,7 @@ button.c{background:rgb(255 255 255/.13)}button.c:hover{background:rgb(255 255 2
 </style>
 <header><div class="w">
 <h1>Fútbol en Madrid</h1>
-<p>Partidos que se juegan en la Comunidad de Madrid, sin filiales como local. Toca un día para ver sus partidos. Cada partido tiene su propio enlace para compartir.</p>
+<p>Partidos que se juegan en la Comunidad de Madrid, sin filiales como local. Toca un día para ver sus partidos. Cada uno trae cómo llegar, entradas, precios y tiempo.</p>
 <div id="f" role="group" aria-label="Filtrar por categoría"></div>
 <div id="mm"><button id="pv" aria-label="Mes anterior">‹</button><strong id="mt" class="n" aria-live="polite"></strong><button id="nx" aria-label="Mes siguiente">›</button></div>
 <div id="g"></div>
@@ -54,45 +54,61 @@ h2{font-size:27px;padding-bottom:7px;border-bottom:3px solid var(--field)}
 .m b{font-weight:600;font-size:17px;display:block;line-height:1.25}.m small{font-size:14px;color:var(--soft)}
 .k{font-size:14px;font-weight:600;color:#10241a;border:1.5px solid #10241a;border-radius:4px;padding:2px 8px}.k.dc{color:#fff;border-color:#8fae9c}
 .x{display:flex;flex-wrap:wrap;column-gap:18px}.x a,.x button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:light-dark(#0f6a37,#7fdca3);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.m{align-items:start}.m>.n{padding-top:0}.f{margin:4px 0 0;font-size:15px}.f b{display:inline;font-size:15px}.or{color:var(--soft)}
+details{margin-top:4px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:light-dark(#0f6a37,#7fdca3)}summary::before{content:"+";font-size:20px;width:20px}details[open] summary::before{content:"−"}details p{margin:0 0 8px;font-size:15px}details p b{display:block;font-size:14px}
+.z{list-style:none;margin:0 0 8px;padding:0;font-size:15px;max-width:340px}.z li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:3px 0}
 .m{scroll-margin-top:70px;padding-bottom:4px}.m:target,.m.on{background:light-dark(#fff3b0,#3b3a12);box-shadow:0 0 0 8px light-dark(#fff3b0,#3b3a12)}
+@media(max-width:599px){.m{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.m>.q{align-self:center}.m>div{grid-area:2/1/3/3}.m>.k{grid-area:1/2}}
 footer{color:var(--soft);font-size:14px;padding-top:26px}
 </style>
 <main class="w">
 <p class="note">Donde pone «hora por confirmar», el partido aparece en el domingo oficial de la jornada, pero puede moverse entre viernes y lunes.</p>
 <div id="a"></div>
-<footer>Actualizado el <span id="up"></span> con datos de LaLiga, RFEF, UEFA y webs de los clubes. Pueden añadirse partidos de Copa según avancen los equipos. Confirma siempre la hora antes de ir.</footer>
+<footer>Actualizado el <span id="up"></span> con datos de LaLiga, RFEF, UEFA y webs de los clubes. Pueden añadirse partidos de Copa según avancen los equipos. Los precios orientativos no son los oficiales de ese partido. Confirma siempre hora, precio y transporte antes de ir. Previsión del tiempo de <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a>.</footer>
 </main>
 <!-- Copia de respaldo: si existe partidos.json junto a esta página, se usa ese archivo -->
 <script type="application/json" id="datos">
 {
 "actualizado":"2026-12-31",
+"estadios":{
+"rma":{"nombre": "Santiago Bernabéu", "zona": "Madrid", "mapa": "Estadio Santiago Bernabéu, Madrid", "lat": 40.453, "lon": -3.688, "parada": "Cercanías Nuevos Ministerios (C-3, C-4). Metro Santiago Bernabéu (L10) cerrado por obras", "ruta": "En Sol, Cercanías C-3 o C-4 hasta Nuevos Ministerios y unos 15 minutos a pie por la Castellana.", "aviso": "Los trenes de la L10 no paran en Santiago Bernabéu, previsiblemente hasta finales de marzo de 2027.", "entradas": "https://www.realmadrid.com/es-ES/entradas"},
+"atm":{"nombre": "Riyadh Air Metropolitano", "zona": "Madrid", "mapa": "Estadio Riyadh Air Metropolitano, Madrid", "lat": 40.436, "lon": -3.599, "parada": "Metro Estadio Metropolitano (L7), Las Rosas (L2) y Canillejas (L5)", "ruta": "En Sol, Metro L2 directo hasta Las Rosas y unos 15 minutos a pie. La estación más cercana es Estadio Metropolitano (L7), junto al campo, con transbordo.", "entradas": "https://www.atleticodemadrid.com/entradas"},
+"ray":{"nombre": "Estadio de Vallecas", "zona": "Madrid", "mapa": "Estadio de Vallecas, Calle Payaso Fofó, Madrid", "lat": 40.392, "lon": -3.659, "parada": "Metro Portazgo (L1)", "ruta": "En Sol, Metro L1 directo hasta Portazgo. El estadio está al lado.", "entradas": "https://www.rayovallecano.es"},
+"get":{"nombre": "Coliseum", "zona": "Getafe", "mapa": "Estadio Coliseum, Getafe", "lat": 40.326, "lon": -3.715, "parada": "Metro Los Espartales-Coliseum (L12). Cercanías Las Margaritas Universidad (C-4) y El Casar (C-3)", "ruta": "En Sol, Cercanías C-4 hasta Getafe Centro y Metro L12 hasta Los Espartales-Coliseum, a unos 5 minutos a pie del campo.", "entradas": "https://www.getafecf.com"},
+"leg":{"nombre": "Ontime Butarque", "zona": "Leganés", "mapa": "Estadio Municipal de Butarque, Leganés", "lat": 40.34, "lon": -3.761, "parada": "Cercanías Zarzaquemada y Leganés (C-5). Metro Julián Besteiro y San Nicasio (L12)", "ruta": "En Sol, Metro L3 hasta Embajadores y Cercanías C-5 hasta Zarzaquemada o Leganés. Desde ahí, a pie.", "entradas": "https://www.cdleganes.com"},
+"alc":{"nombre": "Santo Domingo", "zona": "Alcorcón", "mapa": "Estadio Municipal Santo Domingo, Alcorcón", "lat": 40.339, "lon": -3.841, "parada": "Cercanías Las Retamas (C-5)", "ruta": "En Sol, Metro L3 hasta Embajadores y Cercanías C-5 hasta Las Retamas. Desde ahí, a pie.", "entradas": "https://tickets.adalcorcon.com/"},
+"maj":{"nombre": "Cerro del Espino", "zona": "Majadahonda", "mapa": "Estadio Cerro del Espino, Majadahonda", "lat": 40.457, "lon": -3.866, "parada": "Sin Metro. Cercanías Majadahonda (C-7, C-10), lejos del campo", "ruta": "En Sol, Metro L3 hasta Moncloa y autobús 651, 652, 653 o 654 a Majadahonda. Mira en Maps qué línea te deja más cerca.", "entradas": "https://majadahonda.compralaentrada.com/eventos"},
+"nav":{"nombre": "Mariano González", "zona": "Navalcarnero", "mapa": "Estadio Municipal Mariano González, Navalcarnero", "lat": 40.289, "lon": -4.012, "parada": "Sin Metro ni Cercanías. Autobús 528 desde Príncipe Pío", "ruta": "En Sol, Metro L2 hasta Ópera, Ramal hasta Príncipe Pío y autobús 528 hasta Navalcarnero.", "entradas": ""},
+"ald":{"nombre": "El Val", "zona": "Alcalá de Henares", "mapa": "Estadio Municipal El Val, Alcalá de Henares", "lat": 40.476, "lon": -3.352, "parada": "Cercanías Alcalá de Henares (C-2), lejos del campo", "ruta": "En Sol, Cercanías C-3 o C-4 hasta Atocha y C-2 hasta Alcalá de Henares. Después, autobús urbano o un paseo largo.", "entradas": "https://www.rsdalcala.com/"},
+"san":{"nombre": "Matapiñonera", "zona": "San Sebastián de los Reyes", "mapa": "Estadio Nuevo Matapiñonera, San Sebastián de los Reyes", "lat": 40.547, "lon": -3.615, "parada": "Metro L10 en San Sebastián de los Reyes, lejos del campo", "ruta": "En Sol, Metro L1 hasta Tribunal y L10 hasta San Sebastián de los Reyes. Después, autobús urbano o taxi: mira la parada en Maps.", "aviso": "La L10 está cortada entre Cuzco y Nuevos Ministerios hasta el 11 de enero de 2027.", "avisoHasta": "2027-01-11", "entradas": "https://sanse.deporges.com/entradas/"}
+},
 "partidos":[
-{"fecha": "2027-01-02", "hora": "14:00", "equipo": "ray", "rival": "Atlético de Madrid", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rayo-vallecano-atletico-de-madrid-18"},
-{"fecha": "2027-01-03", "hora": "16:15", "equipo": "rma", "rival": "Getafe", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-getafe-cf-18"},
-{"fecha": "2027-01-04", "hora": "19:00", "equipo": "leg", "rival": "Celta Fortuna", "cat": "2", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-leganes-rc-celta-fortuna-20"},
-{"fecha": "2027-01-05", "hora": "21:00", "equipo": "maj", "rival": "Atlético de Madrid", "cat": "c", "torneo": "Copa", "enlace": "https://www.rayomajadahonda.com/post/informaci%C3%B3n-sobre-las-entradas-de-copa-del-rey-1"},
-{"fecha": "2027-01-09", "hora": "14:00", "equipo": "atm", "rival": "Racing de Santander", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-r-racing-club-19"},
-{"fecha": "2027-01-09", "hora": "21:00", "equipo": "rma", "rival": "Levante", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-levante-ud-19"},
-{"fecha": "2027-01-10", "hora": "16:15", "equipo": "leg", "rival": "Eibar", "cat": "2", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-leganes-sd-eibar-21"},
+{"fecha": "2027-01-02", "hora": "14:00", "equipo": "ray", "rival": "Atlético de Madrid", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rayo-vallecano-atletico-de-madrid-18", "precios": {"tipo": "orientativo", "min": 40, "max": 90, "nota": "Estimación de prensa; el club no los detalla en línea."}},
+{"fecha": "2027-01-03", "hora": "16:15", "equipo": "rma", "rival": "Getafe", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-getafe-cf-18", "precios": {"tipo": "oficial", "min": 75, "max": 235}, "entradas": "https://www.realmadrid.com/es-ES/futbol/partidos/entradas/real-madrid-getafe-03-01-2027"},
+{"fecha": "2027-01-04", "hora": "19:00", "equipo": "leg", "rival": "Celta Fortuna", "cat": "2", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-leganes-rc-celta-fortuna-20", "precios": {"tipo": "oficial", "min": 17, "zonas": [["Infantil, desde", 5], ["Adulto, desde", 17], ["Hospitalidad, desde", 56]], "nota": "Sin gastos de gestión."}, "entradas": "https://www.cdleganes.com/a-la-venta-las-entradas-para-el-duelo-ante-el-celta-fortuna-con-los-reyes-magos-y-reparto-de-regalos"},
+{"fecha": "2027-01-05", "hora": "21:00", "equipo": "maj", "rival": "Atlético de Madrid", "cat": "c", "torneo": "Copa", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-copa-del-rey-cf-rayo-atletico-de-madrid-6", "precios": {"tipo": "oficial", "min": 60, "max": 100, "zonas": [["Fondo", 60], ["Lateral", 75], ["Tribuna", 90], ["Tribuna sector 3", 100]]}},
+{"fecha": "2027-01-09", "hora": "14:00", "equipo": "atm", "rival": "Racing de Santander", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-r-racing-club-19", "precios": {"tipo": "oficial", "min": 45, "max": 190}},
+{"fecha": "2027-01-09", "hora": "21:00", "equipo": "rma", "rival": "Levante", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-levante-ud-19", "precios": {"tipo": "oficial", "min": 75, "max": 235, "zonas": [["4º anfiteatro, fondo", 75], ["3er anfiteatro, fondo", 105], ["4º anfiteatro, lateral", 120], ["2º anfiteatro, fondo", 155], ["3er anfiteatro, lateral", 160], ["Grada, fondo", 180], ["1er anfiteatro, fondo", 185], ["Tribuna, fondo", 195], ["2º anfiteatro, lateral", 200], ["Grada, lateral", 220], ["1er anfiteatro, lateral", 230], ["Tribuna, lateral", 235]], "nota": "Venta al público general desde el 4 de enero a las 9:00."}, "entradas": "https://www.realmadrid.com/es-ES/futbol/partidos/entradas/real-madrid-levante-09-01-2027"},
+{"fecha": "2027-01-10", "hora": "16:15", "equipo": "leg", "rival": "Eibar", "cat": "2", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-leganes-sd-eibar-21", "precios": {"tipo": "orientativo", "min": 17, "nota": "Precio de adulto en el partido anterior en casa."}},
 {"fecha": "2027-01-10", "hora": "", "equipo": "alc", "rival": "Cartagena", "cat": "3", "enlace": "https://www.adalcorcon.com/temporada"},
-{"fecha": "2027-01-10", "hora": "", "equipo": "maj", "rival": "Juventud Torremolinos", "cat": "3", "enlace": "https://rfef.es/sites/default/files/2026-06/Primera_Federacion_Grupo_II.pdf"},
-{"fecha": "2027-01-16", "hora": "16:15", "equipo": "atm", "rival": "Real Sociedad", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-sociedad-20"},
+{"fecha": "2027-01-10", "hora": "", "equipo": "maj", "rival": "Juventud Torremolinos", "cat": "3", "enlace": "https://rfef.es/sites/default/files/2026-06/Primera_Federacion_Grupo_II.pdf", "precios": {"tipo": "orientativo", "min": 10, "max": 20, "nota": "Precio de un partido de la temporada pasada."}},
+{"fecha": "2027-01-16", "hora": "16:15", "equipo": "atm", "rival": "Real Sociedad", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-real-sociedad-20", "precios": {"tipo": "oficial", "min": 35}, "entradas": "https://tickets.oneboxtds.com/clubatleticodemadrid/select/3017900"},
 {"fecha": "2027-01-17", "hora": "14:00", "equipo": "get", "rival": "Athletic Club", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-getafe-cf-athletic-club-20"},
 {"fecha": "2027-01-17", "hora": "18:30", "equipo": "ray", "rival": "Sevilla", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rayo-vallecano-sevilla-fc-20"},
 {"fecha": "2027-01-17", "hora": "", "equipo": "nav", "rival": "Salamanca", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf"},
-{"fecha": "2027-01-17", "hora": "", "equipo": "ald", "rival": "Guadalajara", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf"},
-{"fecha": "2027-01-17", "hora": "", "equipo": "san", "rival": "Atlético Tordesillas", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf"},
-{"fecha": "2027-01-19", "hora": "21:00", "equipo": "rma", "rival": "LASK", "cat": "c", "torneo": "Champions", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-champions-league-real-madrid-lask-7"},
-{"fecha": "2027-01-24", "hora": "", "equipo": "rma", "rival": "Real Betis", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-real-betis-21"},
+{"fecha": "2027-01-17", "hora": "", "equipo": "ald", "rival": "Guadalajara", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf", "precios": {"tipo": "orientativo", "min": 10, "max": 15, "nota": "Precio de la temporada pasada."}},
+{"fecha": "2027-01-17", "hora": "", "equipo": "san", "rival": "Atlético Tordesillas", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf", "precios": {"tipo": "orientativo", "min": 10, "max": 15, "nota": "Infantil y general, según el partido del 28 de noviembre."}},
+{"fecha": "2027-01-19", "hora": "21:00", "equipo": "rma", "rival": "LASK", "cat": "c", "torneo": "Champions", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-champions-league-real-madrid-lask-7", "precios": {"tipo": "orientativo", "min": 100, "max": 275, "nota": "Precio oficial de otro partido de Champions esta temporada."}},
+{"fecha": "2027-01-24", "hora": "", "equipo": "rma", "rival": "Real Betis", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-real-madrid-real-betis-21", "precios": {"tipo": "orientativo", "min": 75, "max": 235, "nota": "Precio oficial de otros partidos de LaLiga esta temporada."}},
 {"fecha": "2027-01-24", "hora": "", "equipo": "get", "rival": "Osasuna", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-getafe-cf-ca-osasuna-21"},
-{"fecha": "2027-01-24", "hora": "", "equipo": "leg", "rival": "Real Valladolid", "cat": "2", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-leganes-real-valladolid-cf-23"},
+{"fecha": "2027-01-24", "hora": "", "equipo": "leg", "rival": "Real Valladolid", "cat": "2", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cd-leganes-real-valladolid-cf-23", "precios": {"tipo": "orientativo", "min": 17, "nota": "Precio de adulto en el partido anterior en casa."}},
 {"fecha": "2027-01-24", "hora": "", "equipo": "alc", "rival": "Teruel", "cat": "3", "enlace": "https://www.adalcorcon.com/temporada"},
-{"fecha": "2027-01-24", "hora": "", "equipo": "maj", "rival": "Europa", "cat": "3", "enlace": "https://rfef.es/sites/default/files/2026-06/Primera_Federacion_Grupo_II.pdf"},
+{"fecha": "2027-01-24", "hora": "", "equipo": "maj", "rival": "Europa", "cat": "3", "enlace": "https://rfef.es/sites/default/files/2026-06/Primera_Federacion_Grupo_II.pdf", "precios": {"tipo": "orientativo", "min": 10, "max": 20, "nota": "Precio de un partido de la temporada pasada."}},
 {"fecha": "2027-01-24", "hora": "", "equipo": "nav", "rival": "Atlético Tordesillas", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf"},
 {"fecha": "2027-01-27", "hora": "21:00", "equipo": "atm", "rival": "Fenerbahçe", "cat": "c", "torneo": "Champions", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-champions-league-atletico-de-madrid-fenerbahce-8"},
 {"fecha": "2027-01-31", "hora": "", "equipo": "ray", "rival": "Real Madrid", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-rayo-vallecano-real-madrid-22"},
 {"fecha": "2027-01-31", "hora": "", "equipo": "atm", "rival": "Espanyol", "cat": "1", "enlace": "https://www.laliga.com/partido/temporada-2026-2027-laliga-ea-sports-atletico-de-madrid-rcd-espanyol-de-barcelona-22"},
-{"fecha": "2027-01-31", "hora": "", "equipo": "san", "rival": "Salamanca", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf"}
+{"fecha": "2027-01-31", "hora": "", "equipo": "san", "rival": "Salamanca", "cat": "4", "enlace": "https://rfef.es/sites/default/files/segunda_federacion_grupo_v.pdf", "precios": {"tipo": "orientativo", "min": 10, "max": 15, "nota": "Infantil y general, según el partido del 28 de noviembre."}}
 ]
 }
 </script>
@@ -107,6 +123,24 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const k=c=>'1234c'.includes(c)&&c?c:'c',team=m=>V[m.equipo]||[m.equipo,''];
 // Nombre fijo de cada partido: no cambia aunque se mueva la fecha
 const id=m=>[team(m)[0],m.rival,m.torneo||''].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const est=m=>(D.estadios||{})[m.equipo]||{},eur=n=>n+' €';
+const precio=p=>!p?'<b>Entradas:</b> precio sin publicar':`<b>Entradas:</b> ${p.max?`de ${eur(+p.min)} a ${eur(+p.max)}`:`desde ${eur(+p.min)}`}${p.tipo==='oficial'?'':' <span class="or">(orientativo)</span>'}`;
+const maps=(q,dir)=>'https://www.google.com/maps/'+(dir?'dir/?api=1&origin='+encodeURIComponent('Puerta del Sol, Madrid')+'&travelmode=transit&destination=':'search/?api=1&query=')+encodeURIComponent(q);
+const lk=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`:'';
+const info=m=>{const e=est(m),q=m.estadio||e.mapa,p=m.precios,z=[...(p?.zonas||[])].sort((a,b)=>a[1]-b[1]);
+ return `<p class="f">${precio(p)}</p><p class="f" data-w="${id(m)}"><b>Tiempo:</b> ${clima(m)}</p><details><summary>Cómo llegar y precios</summary>${m.estadio||!e.ruta?'<p>El partido se juega en otro campo: consulta la ruta en Google Maps.</p>':`<p><b>Desde la Puerta del Sol</b>${esc(e.ruta)}</p><p><b>Metro y Cercanías</b>${esc(e.parada)}</p>${e.aviso&&(!e.avisoHasta||m.fecha<=e.avisoHasta)?`<p><b>Aviso</b>${esc(e.aviso)}</p>`:''}`}${z.length?`<p><b>Precios, de menor a mayor</b></p><ul class="z">${z.map(([a,n])=>`<li><span>${esc(a)}</span><span>${eur(+n)}</span></li>`).join('')}</ul>`:''}${p?.nota?`<p class="or">${esc(p.nota)}</p>`:''}</details><div class="x">${lk(m.entradas||e.entradas,'Comprar entradas')||'<span class="q" style="align-self:center">Entradas en taquilla</span>'}${q?lk(maps(q),'Ver en Google Maps')+lk(maps(q,1),'Ruta desde Sol'):''}`};
+// Previsión en directo de Open-Meteo, para los próximos 15 días
+const cielo=c=>c<1?'despejado':c<3?'poco nuboso':c<4?'nublado':c<50?'niebla':c<60?'llovizna':c<68||(c>79&&c<83)?'lluvia':c<80||c<87?'nieve':'tormenta';
+let H={},wx='carga';
+const clima=m=>{const t=new Date(),d=Math.round((new Date(m.fecha+'T12:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate(),12))/864e5);
+ if(d<0)return 'partido ya jugado';if(d>14)return 'previsión disponible unos 14 días antes';
+ if(wx==='carga')return 'cargando previsión…';const h=H[m.equipo];
+ if(m.estadio)return 'consulta la previsión de la zona';
+ if(!h)return D.web&&url(D.web)?`<a href="${url(D.web)}#${id(m)}" target="_blank" rel="noopener">ver previsión en la web</a>`:'previsión no disponible ahora';
+ if(m.hora){const i=h.hourly.time.indexOf(m.fecha+'T'+m.hora.slice(0,2)+':00');if(i>=0&&h.hourly.temperature_2m[i]!=null)return `${cielo(h.hourly.weather_code[i])}, ${Math.round(h.hourly.temperature_2m[i])} °C a la hora del partido, ${h.hourly.precipitation_probability[i]??0} % de lluvia`}
+ const i=h.daily.time.indexOf(m.fecha);return i<0||h.daily.temperature_2m_max[i]==null?'previsión no disponible ahora':`${cielo(h.daily.weather_code[i])}, de ${Math.round(h.daily.temperature_2m_min[i])} a ${Math.round(h.daily.temperature_2m_max[i])} °C, ${h.daily.precipitation_probability_max[i]??0} % de lluvia`};
+const tiempo=()=>{const k=Object.keys(D.estadios||{});if(!k.length)return;
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+k.map(x=>+D.estadios[x].lat)+'&longitude='+k.map(x=>+D.estadios[x].lon)+'&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=16&timezone=Europe%2FMadrid').then(r=>r.ok?r.json():Promise.reject()).then(r=>{[].concat(r).forEach((x,i)=>H[k[i]]=x)}).catch(()=>{}).finally(()=>{wx='ok';for(const m of D.partidos){const e=document.querySelector(`[data-w="${id(m)}"]`);if(e)e.innerHTML='<b>Tiempo:</b> '+clima(m)}})};
 const url=u=>/^https:\/\//.test(u||'')?esc(u):'',base=()=>D.web||location.href.split('#')[0];
 let D,ms,mi,s='';
 const draw=()=>{
@@ -119,18 +153,18 @@ const draw=()=>{
  for(let d=1;d<=last;d++){const x=on(d),n=`<span class="n">${d}</span>`;
   if(!x.length){h+=`<div class="c">${n}</div>`;continue}
   h+=`<button class="c" data-d="${d}" aria-label="${d} de ${N[mo-1]}, ${x.length} ${x.length>1?'partidos':'partido'}">${n}<span class="p">${x.map(m=>`<i class="d${k(m.cat)}"></i>`).join('')}</span>${x.map(m=>`<span class="t d${k(m.cat)}">${esc(team(m)[0])}</span>`).join('')}</button>`;
-  a+=`<section id="d${d}"><h2>${W[new Date(y,mo-1,d).getDay()]} ${d}</h2>${x.map(m=>`<div class="m" id="${id(m)}">${m.hora?`<span class="n">${esc(m.hora)}</span>`:'<span class="q">Hora por confirmar</span>'}<div><b>${esc(team(m)[0])} - ${esc(m.rival)}</b><small>${esc(m.estadio||team(m)[1])}</small><div class="x">${url(m.enlace)?`<a href="${url(m.enlace)}" target="_blank" rel="noopener">${/\.pdf$|\/temporada$/.test(m.enlace)?'Calendario oficial':/entradas/.test(m.enlace)?'Entradas':'Ficha oficial'}</a>`:''}<button data-id="${id(m)}">Copiar enlace</button></div></div><span class="k d${k(m.cat)}">${esc(m.torneo||L[m.cat])}</span></div>`).join('')}</section>`}
+  a+=`<section id="d${d}"><h2>${W[new Date(y,mo-1,d).getDay()]} ${d}</h2>${x.map(m=>`<div class="m" id="${id(m)}">${m.hora?`<span class="n">${esc(m.hora)}</span>`:'<span class="q">Hora por confirmar</span>'}<div><b>${esc(team(m)[0])} - ${esc(m.rival)}</b><small>${esc(m.estadio||(est(m).nombre?est(m).nombre+', '+est(m).zona:team(m)[1]))}</small>${info(m)}${url(m.enlace)?`<a href="${url(m.enlace)}" target="_blank" rel="noopener">${/\.pdf$|\/temporada$/.test(m.enlace)?'Calendario oficial':'Ficha oficial'}</a>`:''}<button data-id="${id(m)}">Copiar enlace</button></div></div><span class="k d${k(m.cat)}">${esc(m.torneo||L[m.cat])}</span></div>`).join('')}</section>`}
  $('g').innerHTML=h;$('a').innerHTML=a||'<p class="note">No hay partidos de esta categoría en este mes.</p>'};
 const start=d=>{D=d;ms=[...new Set(d.partidos.map(m=>m.fecha.slice(0,7)))].sort();
  const t=new Date(),now=t.getFullYear()+'-'+z(t.getMonth()+1);mi=ms.findIndex(m=>m>=now);if(mi<0)mi=ms.length-1;
  const [y,m,q]=d.actualizado.split('-').map(Number);$('up').textContent=`${q} de ${N[m-1]} de ${y}`;draw();go()};
-const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),m=h&&D.partidos.find(p=>id(p)===h);if(!m)return;s='';mi=ms.indexOf(m.fecha.slice(0,7));draw();const e=$(h);e.classList.add('on');e.scrollIntoView({block:'center'})};
+const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),m=h&&D.partidos.find(p=>id(p)===h);if(!m)return;s='';mi=ms.indexOf(m.fecha.slice(0,7));draw();const e=$(h);e.classList.add('on');e.querySelector('details').open=true;e.scrollIntoView({block:'center'})};
 addEventListener('hashchange',go);
 $('a').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const u=base()+'#'+b.dataset.id;try{await navigator.clipboard.writeText(u);b.textContent='Enlace copiado'}catch{b.textContent=u;b.style.overflowWrap='anywhere'}setTimeout(()=>{b.textContent='Copiar enlace'},4000)});
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s=b.dataset.k;draw();$('f'+(s||'0')).focus()}});
 $('pv').addEventListener('click',()=>{mi--;draw()});$('nx').addEventListener('click',()=>{mi++;draw()});
 $('g').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('d'+b.dataset.d).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-start(JSON.parse($('datos').textContent));
+start(JSON.parse($('datos').textContent));tiempo();
 fetch('partidos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.partidos?.length&&d.actualizado>=D.actualizado)start(d)}).catch(()=>{});
 }</script>
 </body></html>
