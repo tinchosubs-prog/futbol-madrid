@@ -36,12 +36,13 @@ i.dc{border-color:#fff}#f [aria-pressed=true] .bd{border-color:#10241a}
 #g>*{border:2px solid #fff;border-width:0 2px 2px 0}
 .h{text-align:center;font-weight:600;font-size:14px;padding:4px 0}
 .c{min-height:64px;padding:5px;background:none;color:#fff;text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:4px;border-radius:0}
+button.c{position:relative}.wd{position:absolute;top:4px;right:3px;line-height:0}.wd .wx{width:24px;height:24px;margin:0;vertical-align:0}.wd .wn{fill:#e8f0f3;stroke:#1f6b3f}.wd .ws{fill:#ffd23d;stroke:#ffd23d}.wd .wl{fill:#ffe9a3}.wd .wg{stroke:#a9deff}.wd .wf{stroke:#e8f0f3}.wd .wp{fill:#fff}.wd .wr{fill:#ffd23d;stroke:none}
 button.c{background:rgb(255 255 255/.13)}button.c:hover{background:rgb(255 255 255/.24)}
 .c .n{font-size:20px}.c:not(button) .n{opacity:.8}
 .ic{width:16px;height:16px;fill:currentColor;flex:none;vertical-align:-3px}.t .ic,.k .ic{margin-right:5px}.t .ic{width:15px;height:15px}
 .bd{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #fff;flex:none}.bd .ic{width:14px;height:14px}
 .p{align-items:center;display:flex;flex-wrap:wrap;gap:3px}.t{display:none}
-@media(max-width:699px){.p i{width:11px;height:11px}}
+@media(max-width:699px){.p i{width:11px;height:11px}.c{padding:5px 4px}.wd{top:5px;right:2px}.wd .wx{width:20px;height:20px}}
 @media(min-width:700px){.c{min-height:92px}.p{display:none}.t{display:block;font-size:13px;line-height:1.25;font-weight:600;color:#10241a;border-radius:3px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t.dc,.t.dchampions{color:#fff}}
 </style>
 <header><div class="w">
@@ -155,8 +156,15 @@ const WX={sol:sol(12,12,1),luna:luna(12,12,1),solnube:sol(8.5,8.5,.72)+nub(3,2),
  lluvia:nub(-4)+gotas([[7.5,16.8],[12.5,16.8],[17.5,16.8],[10,20.8],[15,20.8]]),
  nieve:nub(-4)+'<g class="wp"><circle cx="8" cy="17.500" r="1.300"/><circle cx="16" cy="17.500" r="1.300"/><circle cx="12" cy="20.800" r="1.300"/></g>',
  tormenta:nub(-4)+'<path class="wr" d="M13.500 12.500 8.800 18.300h3L10.500 23l5-6.300h-3.200Z"/>'};
-const cielo=(c,noche)=>{const [i,x]=c<1?[noche?'luna':'sol','despejado']:c<3?[noche?'lunanube':'solnube','poco nuboso']:c<4?['nube','nublado']:c<50?['niebla','niebla']:c<60?['poca','llovizna']:[61,66,80].includes(c)?['poca','lluvia suave']:[65,67,82].includes(c)?['lluvia','lluvia fuerte']:c<68||(c>79&&c<83)?['lluvia','lluvia']:c<87?['nieve','nieve']:['tormenta','tormenta'];
- return `<svg class="wx" viewBox="0 0 24 24" aria-hidden="true">${WX[i]}</svg>${x}`};
+const tipo=(c,noche)=>c<1?[noche?'luna':'sol','despejado']:c<3?[noche?'lunanube':'solnube','poco nuboso']:c<4?['nube','nublado']:c<50?['niebla','niebla']:c<60?['poca','llovizna']:[61,66,80].includes(c)?['poca','lluvia suave']:[65,67,82].includes(c)?['lluvia','lluvia fuerte']:c<68||(c>79&&c<83)?['lluvia','lluvia']:c<87?['nieve','nieve']:['tormenta','tormenta'];
+const dib=i=>`<svg class="wx" viewBox="0 0 24 24" aria-hidden="true">${WX[i]}</svg>`,cielo=(c,noche)=>{const [i,x]=tipo(c,noche);return dib(i)+x};
+// Tiempo de un partido para el calendario: a su hora o, si falta, el del día
+const pron=m=>{const h=!m.estadio&&H[m.equipo];if(!h)return;let i=m.hora?h.hourly.time.indexOf(m.fecha+'T'+m.hora.slice(0,2)+':00'):-1;
+ if(i>=0&&h.hourly.temperature_2m[i]!=null&&h.hourly.weather_code[i]!=null)return tipo(h.hourly.weather_code[i],h.hourly.is_day?.[i]===0);
+ i=h.daily.time.indexOf(m.fecha);if(i>=0&&h.daily.weather_code[i]!=null)return tipo(h.daily.weather_code[i])};
+// Un solo ícono por día: el del primer partido con previsión
+const pintar=()=>{for(const b of document.querySelectorAll('#g button')){const f=ms[mi]+'-'+z(b.dataset.d),w=X.filter(m=>m.fecha===f).map(pron).find(Boolean);if(!w||b.querySelector('.wd'))continue;
+ b.insertAdjacentHTML('beforeend',`<span class="wd" title="${w[1]}">${dib(w[0])}</span>`);b.setAttribute('aria-label',b.getAttribute('aria-label')+', tiempo: '+w[1])}};
 let H={},wx='carga';
 const clima=m=>{const t=new Date(),d=Math.round((new Date(m.fecha+'T12:00')-new Date(t.getFullYear(),t.getMonth(),t.getDate(),12))/864e5);
  if(d<0)return 'partido ya jugado';if(d>14)return 'previsión disponible unos 14 días antes';
@@ -166,9 +174,9 @@ const clima=m=>{const t=new Date(),d=Math.round((new Date(m.fecha+'T12:00')-new 
  if(m.hora){const i=h.hourly.time.indexOf(m.fecha+'T'+m.hora.slice(0,2)+':00');if(i>=0&&h.hourly.temperature_2m[i]!=null)return `${cielo(h.hourly.weather_code[i],h.hourly.is_day?.[i]===0)}, ${Math.round(h.hourly.temperature_2m[i])} °C a la hora del partido, ${h.hourly.precipitation_probability[i]??0} % de lluvia`}
  const i=h.daily.time.indexOf(m.fecha);return i<0||h.daily.temperature_2m_max[i]==null?'previsión no disponible ahora':`${cielo(h.daily.weather_code[i])}, de ${Math.round(h.daily.temperature_2m_min[i])} a ${Math.round(h.daily.temperature_2m_max[i])} °C, ${h.daily.precipitation_probability_max[i]??0} % de lluvia`};
 const tiempo=()=>{const k=Object.keys(D.estadios||{});if(!k.length)return;
- fetch('https://api.open-meteo.com/v1/forecast?latitude='+k.map(x=>+D.estadios[x].lat)+'&longitude='+k.map(x=>+D.estadios[x].lon)+'&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=16&timezone=Europe%2FMadrid').then(r=>r.ok?r.json():Promise.reject()).then(r=>{[].concat(r).forEach((x,i)=>H[k[i]]=x)}).catch(()=>{}).finally(()=>{wx='ok';for(const m of D.partidos){const e=document.querySelector(`[data-w="${id(m)}"]`);if(e)e.innerHTML='<b>Tiempo:</b> '+clima(m)}})};
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+k.map(x=>+D.estadios[x].lat)+'&longitude='+k.map(x=>+D.estadios[x].lon)+'&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=15&timezone=Europe%2FMadrid').then(r=>r.ok?r.json():Promise.reject()).then(r=>{[].concat(r).forEach((x,i)=>H[k[i]]=x)}).catch(()=>{}).finally(()=>{wx='ok';pintar();for(const m of D.partidos){const e=document.querySelector(`[data-w="${id(m)}"]`);if(e)e.innerHTML='<b>Tiempo:</b> '+clima(m)}})};
 const url=u=>/^https:\/\//.test(u||'')?esc(u):'',base=()=>D.web||location.href.split('#')[0];
-let D,ms,mi,s='',eq='';
+let D,ms,mi,s='',eq='',X=[];
 // Filtro por equipo: cuenta tanto si juega en casa como de visitante
 const nom=t=>{t=String(t||'').replace(/^(RSD|CD|CF|UD|AD) /,'');return t==='San Sebastián de los Reyes'?'Sanse':t};
 const juega=m=>!eq||nom(team(m)[0])===eq||nom(m.rival)===eq;
@@ -181,14 +189,14 @@ const draw=()=>{
  const [y,mo]=ms[mi].split('-').map(Number);
  $('mt').textContent=N[mo-1][0].toUpperCase()+N[mo-1].slice(1)+' '+y;$('pv').disabled=!mi;$('nx').disabled=mi===ms.length-1;
  $('f').innerHTML=F.map(([c,t])=>`<button id="f${c||'0'}" data-k="${c}" aria-pressed="${s===c}">${c==='c'?chapa('copa')+chapa('champions'):c?`<i class="d${c}"></i>`:''}${t}</button>`).join('');
- const X=D.partidos.filter(m=>m.fecha.startsWith(ms[mi])&&(!s||m.cat===s)&&juega(m)).sort((a,b)=>(a.fecha+(a.hora||'99')).localeCompare(b.fecha+(b.hora||'99')));
+ X=D.partidos.filter(m=>m.fecha.startsWith(ms[mi])&&(!s||m.cat===s)&&juega(m)).sort((a,b)=>(a.fecha+(a.hora||'99')).localeCompare(b.fecha+(b.hora||'99')));
  const on=d=>X.filter(m=>m.fecha===ms[mi]+'-'+z(d)),last=new Date(y,mo,0).getDate();
  let h=['L','M','X','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')+'<div class="c"></div>'.repeat((new Date(y,mo-1,1).getDay()+6)%7),a='';
  for(let d=1;d<=last;d++){const x=on(d),n=`<span class="n">${d}</span>`;
   if(!x.length){h+=`<div class="c">${n}</div>`;continue}
   h+=`<button class="c" data-d="${d}" aria-label="${d} de ${N[mo-1]}, ${x.length} ${x.length>1?'partidos':'partido'}${[...new Set(x.map(m=>m.torneo).filter(Boolean))].map(n=>', '+esc(n)).join('')}">${n}<span class="p">${x.map(m=>cual(m)?chapa(cual(m)):`<i class="d${k(m.cat)}"></i>`).join('')}</span>${x.map(m=>`<span class="t ${col(m)}">${tor(m)}${esc(team(m)[0])}</span>`).join('')}</button>`;
   a+=`<section id="d${d}"><h2>${W[new Date(y,mo-1,d).getDay()]} ${d}</h2>${x.map(m=>`<div class="m" id="${id(m)}">${m.hora?`<span class="n">${esc(m.hora)}</span>`:'<span class="q">Hora por confirmar</span>'}<div><b>${esc(team(m)[0])} - ${esc(m.rival)}</b><small>${esc(m.estadio||(est(m).nombre?est(m).nombre+', '+est(m).zona:team(m)[1]))}</small>${info(m)}${url(m.enlace)?`<a href="${url(m.enlace)}" target="_blank" rel="noopener">${/\.pdf$|\/temporada$|\/calendario\?/.test(m.enlace)?'Calendario oficial':'Ficha oficial'}</a>`:''}<button data-id="${id(m)}">Copiar enlace</button></div></div><span class="k ${col(m)}">${tor(m)}${esc(m.torneo||L[m.cat])}</span></div>`).join('')}</section>`}
- $('g').innerHTML=h;$('a').innerHTML=a||'<p class="note">No hay partidos con estos filtros en este mes.</p>'};
+ $('g').innerHTML=h;pintar();$('a').innerHTML=a||'<p class="note">No hay partidos con estos filtros en este mes.</p>'};
 const start=d=>{D=d;ms=[...new Set(d.partidos.map(m=>m.fecha.slice(0,7)))].sort();
  const t=new Date(),now=t.getFullYear()+'-'+z(t.getMonth()+1);mi=ms.findIndex(m=>m>=now);if(mi<0)mi=ms.length-1;
  const [y,m,q]=d.actualizado.split('-').map(Number);$('up').textContent=`${q} de ${N[m-1]} de ${y}`;equipos();draw();go()};
