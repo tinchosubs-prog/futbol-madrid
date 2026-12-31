@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fútbol en Madrid 2026-27</title>
-<meta name="claude:search" content="Calendario mensual de partidos de fútbol en la Comunidad de Madrid, temporada 2026-27, de Primera a Segunda Federación, más Copa y Champions. Muestra el mes sobre un campo verde y la agenda por días. Cada partido trae estadio, cómo llegar desde la Puerta del Sol, mapa, precios, venta de entradas y previsión del tiempo. Se filtra por categoría y cada partido tiene enlace propio.">
+<meta name="claude:search" content="Calendario mensual de partidos de fútbol en la Comunidad de Madrid, temporada 2026-27, de Primera a Segunda Federación, más Copa y Champions. Muestra el mes sobre un campo verde y la agenda por días. Cada partido trae estadio, cómo llegar desde la Puerta del Sol, mapa, precios, venta de entradas y previsión del tiempo. Se filtra por categoría y por equipo, y cada partido tiene enlace propio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f15);--ink:light-dark(#10241a,#eef6f0);--soft:light-dark(#4d6357,#a9c2b3);--rule:light-dark(#cfdcd4,#2a4636);--field:light-dark(#157a41,#0f5a30);--d1:#fff;--d2:#ffd83d;--d3:#8fd3ff;--d4:#ff9d7e;--dc:#10241a}
@@ -19,7 +19,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 header{background:var(--field);color:#fff;padding-block:26px 28px}
 h1{font-size:clamp(34px,7vw,52px)}
 header p{margin:6px 0 16px}
-#f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#ef{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:18px;font-weight:600}
+#e{font:inherit;color:#fff;background:var(--field);min-height:44px;width:280px;max-width:100%;padding:0 12px;border:2px solid #fff;border-radius:22px;cursor:pointer}#e.on,#e option,#e optgroup{background:#fff;color:#10241a}
 #f button{min-height:44px;padding:0 13px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-weight:600;display:flex;align-items:center;gap:7px}
 #f button[aria-pressed=true]{background:#fff;color:#10241a}
 i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #10241a;flex:none}
@@ -41,6 +43,7 @@ button.c{background:rgb(255 255 255/.13)}button.c:hover{background:rgb(255 255 2
 <h1>Fútbol en Madrid</h1>
 <p>Partidos que se juegan en la Comunidad de Madrid, sin filiales como local. Toca un día para ver sus partidos. Cada uno trae cómo llegar, entradas, precios y tiempo.</p>
 <div id="f" role="group" aria-label="Filtrar por categoría"></div>
+<div id="ef"><label for="e">Equipo</label><select id="e"></select></div>
 <div id="mm"><button id="pv" aria-label="Mes anterior">‹</button><strong id="mt" class="n" aria-live="polite"></strong><button id="nx" aria-label="Mes siguiente">›</button></div>
 <div id="g"></div>
 </div></header>
@@ -142,26 +145,35 @@ const clima=m=>{const t=new Date(),d=Math.round((new Date(m.fecha+'T12:00')-new 
 const tiempo=()=>{const k=Object.keys(D.estadios||{});if(!k.length)return;
  fetch('https://api.open-meteo.com/v1/forecast?latitude='+k.map(x=>+D.estadios[x].lat)+'&longitude='+k.map(x=>+D.estadios[x].lon)+'&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=16&timezone=Europe%2FMadrid').then(r=>r.ok?r.json():Promise.reject()).then(r=>{[].concat(r).forEach((x,i)=>H[k[i]]=x)}).catch(()=>{}).finally(()=>{wx='ok';for(const m of D.partidos){const e=document.querySelector(`[data-w="${id(m)}"]`);if(e)e.innerHTML='<b>Tiempo:</b> '+clima(m)}})};
 const url=u=>/^https:\/\//.test(u||'')?esc(u):'',base=()=>D.web||location.href.split('#')[0];
-let D,ms,mi,s='';
+let D,ms,mi,s='',eq='';
+// Filtro por equipo: cuenta tanto si juega en casa como de visitante
+const nom=t=>{t=String(t||'').replace(/^(RSD|CD|CF|UD|AD) /,'');return t==='San Sebastián de los Reyes'?'Sanse':t};
+const juega=m=>!eq||nom(team(m)[0])===eq||nom(m.rival)===eq;
+const equipos=()=>{const o=(a,b)=>a.localeCompare(b,'es'),c=[...new Set(D.partidos.map(m=>nom(team(m)[0])))].sort(o),r=[...new Set(D.partidos.map(m=>nom(m.rival)))].filter(t=>!c.includes(t)).sort(o);
+ if(!c.includes(eq)&&!r.includes(eq))eq='';
+ const g=(t,x)=>x.length?`<optgroup label="${t}">${x.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:'';
+ $('e').innerHTML='<option value="">Todos los equipos</option>'+g('Equipos de Madrid',c)+g('Equipos visitantes',r)};
 const draw=()=>{
+ $('e').value=eq;$('e').className=eq?'on':'';
  const [y,mo]=ms[mi].split('-').map(Number);
  $('mt').textContent=N[mo-1][0].toUpperCase()+N[mo-1].slice(1)+' '+y;$('pv').disabled=!mi;$('nx').disabled=mi===ms.length-1;
  $('f').innerHTML=F.map(([c,t])=>`<button id="f${c||'0'}" data-k="${c}" aria-pressed="${s===c}">${c?`<i class="d${c}"></i>`:''}${t}</button>`).join('');
- const X=D.partidos.filter(m=>m.fecha.startsWith(ms[mi])&&(!s||m.cat===s)).sort((a,b)=>(a.fecha+(a.hora||'99')).localeCompare(b.fecha+(b.hora||'99')));
+ const X=D.partidos.filter(m=>m.fecha.startsWith(ms[mi])&&(!s||m.cat===s)&&juega(m)).sort((a,b)=>(a.fecha+(a.hora||'99')).localeCompare(b.fecha+(b.hora||'99')));
  const on=d=>X.filter(m=>m.fecha===ms[mi]+'-'+z(d)),last=new Date(y,mo,0).getDate();
  let h=['L','M','X','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')+'<div class="c"></div>'.repeat((new Date(y,mo-1,1).getDay()+6)%7),a='';
  for(let d=1;d<=last;d++){const x=on(d),n=`<span class="n">${d}</span>`;
   if(!x.length){h+=`<div class="c">${n}</div>`;continue}
   h+=`<button class="c" data-d="${d}" aria-label="${d} de ${N[mo-1]}, ${x.length} ${x.length>1?'partidos':'partido'}">${n}<span class="p">${x.map(m=>`<i class="d${k(m.cat)}"></i>`).join('')}</span>${x.map(m=>`<span class="t d${k(m.cat)}">${esc(team(m)[0])}</span>`).join('')}</button>`;
   a+=`<section id="d${d}"><h2>${W[new Date(y,mo-1,d).getDay()]} ${d}</h2>${x.map(m=>`<div class="m" id="${id(m)}">${m.hora?`<span class="n">${esc(m.hora)}</span>`:'<span class="q">Hora por confirmar</span>'}<div><b>${esc(team(m)[0])} - ${esc(m.rival)}</b><small>${esc(m.estadio||(est(m).nombre?est(m).nombre+', '+est(m).zona:team(m)[1]))}</small>${info(m)}${url(m.enlace)?`<a href="${url(m.enlace)}" target="_blank" rel="noopener">${/\.pdf$|\/temporada$/.test(m.enlace)?'Calendario oficial':'Ficha oficial'}</a>`:''}<button data-id="${id(m)}">Copiar enlace</button></div></div><span class="k d${k(m.cat)}">${esc(m.torneo||L[m.cat])}</span></div>`).join('')}</section>`}
- $('g').innerHTML=h;$('a').innerHTML=a||'<p class="note">No hay partidos de esta categoría en este mes.</p>'};
+ $('g').innerHTML=h;$('a').innerHTML=a||'<p class="note">No hay partidos con estos filtros en este mes.</p>'};
 const start=d=>{D=d;ms=[...new Set(d.partidos.map(m=>m.fecha.slice(0,7)))].sort();
  const t=new Date(),now=t.getFullYear()+'-'+z(t.getMonth()+1);mi=ms.findIndex(m=>m>=now);if(mi<0)mi=ms.length-1;
- const [y,m,q]=d.actualizado.split('-').map(Number);$('up').textContent=`${q} de ${N[m-1]} de ${y}`;draw();go()};
-const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),m=h&&D.partidos.find(p=>id(p)===h);if(!m)return;s='';mi=ms.indexOf(m.fecha.slice(0,7));draw();const e=$(h);e.classList.add('on');e.querySelector('details').open=true;e.scrollIntoView({block:'center'})};
+ const [y,m,q]=d.actualizado.split('-').map(Number);$('up').textContent=`${q} de ${N[m-1]} de ${y}`;equipos();draw();go()};
+const go=()=>{const h=decodeURIComponent(location.hash.slice(1)),m=h&&D.partidos.find(p=>id(p)===h);if(!m)return;s=eq='';mi=ms.indexOf(m.fecha.slice(0,7));draw();const e=$(h);e.classList.add('on');e.querySelector('details').open=true;e.scrollIntoView({block:'center'})};
 addEventListener('hashchange',go);
 $('a').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const u=base()+'#'+b.dataset.id;try{await navigator.clipboard.writeText(u);b.textContent='Enlace copiado'}catch{b.textContent=u;b.style.overflowWrap='anywhere'}setTimeout(()=>{b.textContent='Copiar enlace'},4000)});
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(b){s=b.dataset.k;draw();$('f'+(s||'0')).focus()}});
+$('e').addEventListener('change',e=>{eq=e.target.value;draw()});
 $('pv').addEventListener('click',()=>{mi--;draw()});$('nx').addEventListener('click',()=>{mi++;draw()});
 $('g').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('d'+b.dataset.d).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 start(JSON.parse($('datos').textContent));tiempo();
