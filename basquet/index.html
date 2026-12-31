@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Básquet en Madrid 2026-27</title>
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Calendario de partidos de básquet en la Comunidad de Madrid, temporada 2026-27: cancha, cómo llegar, entradas, precios y tiempo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../comun.css?v=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b120b);--ink:light-dark(#2a1709,#f7eee6);--soft:light-dark(#6b5444,#cdb7a6);--rule:light-dark(#e5d8cc,#46321f);--field:light-dark(#a8581f,#7a3d14);--d1:#fff;--d2:#ffd83d;--d3:#8fd3ff;--d4:#ff9d7e;--d5:#d6b8ff;--dc:#14181f;--link:light-dark(#8f4310,#ffb27a);--dia:rgb(50 18 0/.30);--dia2:rgb(50 18 0/.46)}
+header{background:repeating-linear-gradient(90deg,transparent 0 46px,rgb(40 12 0/.16) 46px 47.500px,rgb(255 220 180/.05) 47.500px 93px,rgb(40 12 0/.16) 93px 94.500px),var(--field)}
+header p{max-width:62ch}
+.cancha{position:absolute;top:0;right:0;height:300px;fill:none;stroke:#fff;stroke-width:1;opacity:.3}
+@media(max-width:699px){.cancha{height:210px;opacity:.2}}
+#e:not(.on){background:light-dark(#a8581f,#7a3d14)}
+</style></head><body>
+<header><svg class="cancha" viewBox="0 0 140 150" aria-hidden="true"><path d="M140 9H109.500M140 141H109.500M109.500 9A67.500 67.500 0 0 0 109.500 141M140 50.500H82V99.500H140M82 57A18 18 0 0 0 82 93M128 66V84M0 57A18 18 0 0 1 0 93M0 0V150"/><circle cx="124" cy="75" r="2.600"/></svg><div class="w">
+<a class="ini" href="../">‹ Inicio</a>
+<h1>Básquet en Madrid</h1>
+<p>Partidos que se juegan en la Comunidad de Madrid, sin filiales como local. Toca un día para ver sus partidos. Cada uno trae cómo llegar, entradas, precios y tiempo.</p>
+<div id="f" role="group" aria-label="Filtrar por categoría"></div>
+<div id="ef"><label for="e">Equipo</label><select id="e"></select></div>
+<div id="mm"><button id="pv" aria-label="Mes anterior">‹</button><strong id="mt" class="n" aria-live="polite"></strong><button id="nx" aria-label="Mes siguiente">›</button></div>
+<div id="g"></div>
+</div></header>
+<main class="w">
+<p class="note">Donde pone «hora por confirmar», el partido aparece en la fecha oficial de la jornada, pero el día puede cambiar.</p>
+<div id="a"></div>
+<footer>Actualizado el <span id="up"></span> con datos de la ACB, la Euroliga, la FEB y webs de los clubes. Los precios orientativos no son los oficiales de ese partido. Confirma siempre hora, precio y transporte antes de ir. Previsión del tiempo de <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a>.</footer>
+</main>
+<script>
+const CFG={
+V:{rma:['Real Madrid','Movistar Arena, Madrid'],est:['Estudiantes','Movistar Arena, Madrid'],fue:['Fuenlabrada','Fernando Martín, Fuenlabrada'],get:['Getafe','Juan de la Cierva, Getafe'],tre:['Tres Cantos','La Luz, Tres Cantos'],sba:['Spanish Basketball Academy','Príncipes de Asturias, Pinto']},
+F:[['','Todos'],['1','Liga Endesa'],['c','Euroliga'],['2','1ª FEB'],['3','2ª FEB']],
+L:{1:'Liga Endesa',2:'1ª FEB',3:'2ª FEB'},
+chapas:['euroliga'],
+sinVenta:'Entradas: consulta con el club'};
+</script>
+<script src="../comun.js?v=1"></script>
+</body></html>

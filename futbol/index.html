@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fútbol en Madrid 2026-27</title>
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Calendario de partidos de fútbol en la Comunidad de Madrid, temporada 2026-27: estadio, cómo llegar, entradas, precios y tiempo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../comun.css?v=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f15);--ink:light-dark(#10241a,#eef6f0);--soft:light-dark(#4d6357,#a9c2b3);--rule:light-dark(#cfdcd4,#2a4636);--field:light-dark(#157a41,#0f5a30);--d1:#fff;--d2:#ffd83d;--d3:#8fd3ff;--d4:#ff9d7e;--d5:#d6b8ff;--dc:#10241a;--link:light-dark(#0f6a37,#7fdca3);--dia:rgb(255 255 255/.13);--dia2:rgb(255 255 255/.24)}
+</style></head><body>
+<header><div class="w">
+<a class="ini" href="../">‹ Inicio</a>
+<h1>Fútbol en Madrid</h1>
+<p>Partidos que se juegan en la Comunidad de Madrid, sin filiales como local. Toca un día para ver sus partidos. Cada uno trae cómo llegar, entradas, precios y tiempo.</p>
+<div id="f" role="group" aria-label="Filtrar por categoría"></div>
+<div id="ef"><label for="e">Equipo</label><select id="e"></select></div>
+<div id="mm"><button id="pv" aria-label="Mes anterior">‹</button><strong id="mt" class="n" aria-live="polite"></strong><button id="nx" aria-label="Mes siguiente">›</button></div>
+<div id="g"></div>
+</div></header>
+<main class="w">
+<p class="note">Donde pone «hora por confirmar», el partido aparece en la fecha oficial de la jornada (casi siempre domingo), pero puede moverse entre viernes y lunes.</p>
+<div id="a"></div>
+<footer>Actualizado el <span id="up"></span> con datos de LaLiga, RFEF, UEFA y webs de los clubes. Pueden añadirse partidos de Copa según avancen los equipos. Los precios orientativos no son los oficiales de ese partido. Confirma siempre hora, precio y transporte antes de ir. Previsión del tiempo de <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo.com</a>.</footer>
+</main>
+<script>
+const CFG={
+V:{ray:['Rayo Vallecano','Estadio de Vallecas, Madrid'],rma:['Real Madrid','Santiago Bernabéu, Madrid'],atm:['Atlético de Madrid','Metropolitano, Madrid'],get:['Getafe','Coliseum, Getafe'],leg:['Leganés','Butarque, Leganés'],alc:['Alcorcón','Santo Domingo, Alcorcón'],maj:['Rayo Majadahonda','Cerro del Espino, Majadahonda'],nav:['Navalcarnero','Mariano González, Navalcarnero'],ald:['Alcalá','El Val, Alcalá de Henares'],san:['Sanse','Matapiñonera, San Sebastián de los Reyes'],arg:['Club Argentino de Madrid','Ciudad Deportiva RFFM, Torrejón de Ardoz']},
+F:[['','Todos'],['1','1ª División'],['2','2ª División'],['3','1ª Federación'],['4','2ª Federación'],['5','1ª Aficionado'],['c','Copa y Champions']],
+L:{1:'1ª Div.',2:'2ª Div.',3:'1ª Fed.',4:'2ª Fed.',5:'1ª Afic.'},
+chapas:['copa','champions'],
+sinVenta:'Entradas en taquilla'};
+</script>
+<script src="../comun.js?v=1"></script>
+</body></html>

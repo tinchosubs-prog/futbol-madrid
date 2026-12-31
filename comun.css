@@ -1,0 +1,50 @@
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+.w{max-width:980px;margin:auto;padding-inline:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ffd83d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:relative;overflow:hidden;background:var(--field);color:#fff;padding-block:26px 28px}
+h1{font-size:clamp(34px,7vw,52px)}
+header p{margin:6px 0 16px}
+#f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#ef{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:18px;font-weight:600}
+#e{font:inherit;color:#fff;background:var(--field);min-height:44px;width:280px;max-width:100%;padding:0 12px;border:2px solid #fff;border-radius:22px;cursor:pointer}#e.on,#e option{background:#fff;color:#10241a}
+#f button{min-height:44px;padding:0 13px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-weight:600;display:flex;align-items:center;gap:7px}
+#f button[aria-pressed=true]{background:#fff;color:#10241a}
+i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #10241a;flex:none}
+.d1{background:var(--d1)}.d2{background:var(--d2)}.d3{background:var(--d3)}.d4{background:var(--d4)}.d5{background:var(--d5)}.dc{background:var(--dc)}.dcopa{background:#ff7a00;color:#10241a}.dchampions{background:#0a1f5c;color:#fff}.deuroliga{background:#14181f;color:#fff}
+i.dc{border-color:#fff}#f [aria-pressed=true] .bd{border-color:#10241a}
+#mm{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}#mt{font-size:28px}
+#mm button{width:48px;height:44px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-size:26px;line-height:1}#mm button:disabled{opacity:.35;cursor:default}
+#g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid #fff;border-width:2px 0 0 2px}
+#g>*{border:2px solid #fff;border-width:0 2px 2px 0}
+.h{text-align:center;font-weight:600;font-size:14px;padding:4px 0}
+.c{min-height:64px;padding:5px;background:none;color:#fff;text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:4px;border-radius:0}
+button.c{position:relative}.wd{position:absolute;top:4px;right:3px;line-height:0}.wd .wx{width:24px;height:24px;margin:0;vertical-align:0}.wd .wn{fill:#e8f0f3;stroke:var(--field)}.wd .ws{fill:#ffd23d;stroke:#ffd23d}.wd .wl{fill:#ffe9a3}.wd .wg{stroke:#a9deff}.wd .wf{stroke:#e8f0f3}.wd .wp{fill:#fff}.wd .wr{fill:#ffd23d;stroke:none}
+button.c{background:var(--dia)}button.c:hover{background:var(--dia2)}
+.c .n{font-size:20px}.c:not(button) .n{opacity:.8}
+.ic{width:16px;height:16px;fill:currentColor;flex:none;vertical-align:-3px}.t .ic,.k .ic{margin-right:5px}.t .ic{width:15px;height:15px}
+.bd{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #fff;flex:none}.bd .ic{width:14px;height:14px}
+.p{align-items:center;display:flex;flex-wrap:wrap;gap:3px}.t{display:none}
+@media(max-width:699px){.p i{width:11px;height:11px}.c{padding:5px 4px}.wd{top:5px;right:2px}.wd .wx{width:20px;height:20px}}
+@media(min-width:700px){.c{min-height:92px}.p{display:none}.t{display:block;font-size:13px;line-height:1.25;font-weight:600;color:#10241a;border-radius:3px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t.dc,.t.dchampions,.t.deuroliga{color:#fff}}
+main{padding-block:26px 40px}
+.note{margin:0 0 8px;color:var(--soft);max-width:66ch}
+section{padding-top:22px;scroll-margin-top:4px}
+h2{font-size:27px;padding-bottom:7px;border-bottom:3px solid var(--field)}
+.m{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.m .n{font-size:25px}.m .q{font-size:14px;line-height:1.2;color:var(--soft)}
+.m b{font-weight:600;font-size:17px;display:block;line-height:1.25}.m small{font-size:14px;color:var(--soft)}
+.k{font-size:14px;font-weight:600;color:#10241a;border:1.5px solid #10241a;border-radius:4px;padding:2px 8px}.k.dc,.k.dchampions,.k.deuroliga{color:#fff;border-color:#8fae9c}
+.x{display:flex;flex-wrap:wrap;column-gap:18px}.x a,.x button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--link);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.m{align-items:start}.m>.n{padding-top:0}.f{margin:4px 0 0;font-size:15px}.f b{display:inline;font-size:15px}.or{color:var(--soft)}
+.wx{width:28px;height:28px;vertical-align:-8px;margin-right:6px;stroke-linecap:round;stroke-linejoin:round}.wn{fill:light-dark(#8b9ea9,#c5d2d9);stroke:var(--bg);stroke-width:1}.ws{fill:#f0a500;stroke:#f0a500;stroke-width:2}.wl{fill:light-dark(#5b6bb0,#f3dc8a)}.wg,.wf{fill:none;stroke:light-dark(#1874c4,#74c0ff);stroke-width:2}.wf{stroke:light-dark(#8b9ea9,#c5d2d9)}.wp{fill:light-dark(#3d9be0,#dff1ff)}.wr{fill:#f0a500;stroke:var(--bg);stroke-width:.8}
+details{margin-top:4px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:var(--link)}summary::before{content:"+";font-size:20px;width:20px}details[open] summary::before{content:"−"}details p{margin:0 0 8px;font-size:15px}details p b{display:block;font-size:14px}
+.z{list-style:none;margin:0 0 8px;padding:0;font-size:15px;max-width:340px}.z li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:3px 0}
+.m{scroll-margin-top:70px;padding-bottom:4px}.m:target,.m.on{background:light-dark(#fff3b0,#3b3a12);box-shadow:0 0 0 8px light-dark(#fff3b0,#3b3a12)}
+@media(max-width:599px){.m{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.m>.q{align-self:center}.m>div{grid-area:2/1/3/3}.m>.k{grid-area:1/2}}
+footer{color:var(--soft);font-size:14px;padding-top:26px}
+header .w{position:relative}.ini{display:inline-flex;align-items:center;min-height:44px;margin-top:-14px;color:#fff;font-weight:600;text-decoration:none}.ini:hover{text-decoration:underline}
