@@ -24,7 +24,7 @@ h1{font-size:clamp(34px,7vw,52px)}
 header p{margin:6px 0 16px}
 #f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 #ef{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:18px;font-weight:600}
-#e{font:inherit;color:#fff;background:var(--field);min-height:44px;width:280px;max-width:100%;padding:0 12px;border:2px solid #fff;border-radius:22px;cursor:pointer}#e.on,#e option,#e optgroup{background:#fff;color:#10241a}
+#e{font:inherit;color:#fff;background:var(--field);min-height:44px;width:280px;max-width:100%;padding:0 12px;border:2px solid #fff;border-radius:22px;cursor:pointer}#e.on,#e option{background:#fff;color:#10241a}
 #f button{min-height:44px;padding:0 13px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;font-weight:600;display:flex;align-items:center;gap:7px}
 #f button[aria-pressed=true]{background:#fff;color:#10241a}
 i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #10241a;flex:none}
@@ -180,10 +180,9 @@ let D,ms,mi,s='',eq='',X=[];
 // Filtro por equipo: cuenta tanto si juega en casa como de visitante
 const nom=t=>{t=String(t||'').replace(/^(RSD|CD|CF|UD|AD) /,'');return t==='San Sebastián de los Reyes'?'Sanse':t};
 const juega=m=>!eq||nom(team(m)[0])===eq||nom(m.rival)===eq;
-const equipos=()=>{const o=(a,b)=>a.localeCompare(b,'es'),c=[...new Set(D.partidos.map(m=>nom(team(m)[0])))].sort(o),r=[...new Set(D.partidos.map(m=>nom(m.rival)))].filter(t=>!c.includes(t)).sort(o);
- if(!c.includes(eq)&&!r.includes(eq))eq='';
- const g=(t,x)=>x.length?`<optgroup label="${t}">${x.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:'';
- $('e').innerHTML='<option value="">Todos los equipos</option>'+g('Equipos de Madrid',c)+g('Equipos visitantes',r)};
+const equipos=()=>{const c=[...new Set(D.partidos.map(m=>nom(team(m)[0])))].sort((a,b)=>a.localeCompare(b,'es'));
+ if(!c.includes(eq))eq='';
+ $('e').innerHTML='<option value="">Todos los equipos</option>'+c.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')};
 const draw=()=>{
  $('e').value=eq;$('e').className=eq?'on':'';
  const [y,mo]=ms[mi].split('-').map(Number);
